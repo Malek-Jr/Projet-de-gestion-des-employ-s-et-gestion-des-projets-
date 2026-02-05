@@ -16,7 +16,7 @@ def get_data():
 @app.route("/detect-anomalies", methods=["GET"])
 def detect_anomalies():
     df = get_data()
-    model = IsolationForest(contamination=0.1)  
+    model = IsolationForest(contamination=0.2)  
     df["anomalie"] = model.fit_predict(df[["nombre_connexions", "nombre_commentaires"]])
     
 
