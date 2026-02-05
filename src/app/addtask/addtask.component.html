@@ -1,0 +1,170 @@
+<style>
+    input[type="number"]::-webkit-outer-spin-button,
+    input[type="number"]::-webkit-inner-spin-button {
+        -webkit-appearance: none;
+        margin: 0;
+    }
+  
+    
+  </style>
+<body>
+    <div class="container">
+        <h2 style="text-align:center; padding-top: 30px;padding-bottom: 50px;color: beige;">Ajouter une tache</h2>
+        <form #form="ngForm" (ngSubmit)="ajouterpro()" novalidate>
+        
+            <div class="col-sm-4 col-md-4 col-lg-4">
+                <label style="color: beige;"><b>Titre du tache* :</b></label>
+                <input  required type="text" [(ngModel)]="newtask.title" name="title" class="form-control" #title="ngModel" />
+                <div *ngIf="title.invalid && title.touched" class="text-danger">Titre requis !</div>
+            </div>
+            
+            <div class="col-sm-4 col-md-4 col-lg-4">
+                <label style="color: beige;"><b>descriptionn :</b></label>
+                <textarea   [(ngModel)]="newtask.descriptionn" name="descriptionn" class="form-control" #descriptionn="ngModel"></textarea>
+                
+            </div>
+            
+            <div class="col-sm-4 col-md-4 col-lg-4">
+              <label style="color: beige;"><b>Deadline* :</b></label>
+              <input
+                  required
+                  type="date"
+                  [(ngModel)]="newtask.deadline"
+                  name="deadline"
+                  class="form-control"
+                  #deadline="ngModel"
+                  (ngModelChange)="validateDates()"
+              />
+              <div *ngIf="(deadline.invalid || !isDateValid ) && deadline.touched" class="text-danger">
+                  Date valide nécessaire  !
+              </div>
+          </div>
+          
+          <div class="col-sm-4 col-md-4 col-lg-4">
+            <label style="color: beige;"><b>Status* :</b></label>
+            <select
+                required
+                [(ngModel)]="newtask.statuss"
+                name="statuss" 
+                class="form-control"
+                #status="ngModel" 
+            >
+                <option value="A faire"   >A faire</option>
+                <option value="En cours">En cours</option>
+                <option value="Terminé" >Terminé</option>
+            </select>
+        </div>
+        <div class="col-sm-4 col-md-4 col-lg-4">
+            <label style="color: beige;"><b>Priorité* :</b></label>
+            <select
+                required
+                [(ngModel)]="newtask.priority"
+                name="priority"
+                class="form-control"
+                #status="ngModel"
+            >
+                <option value="Haute" >Haute</option>
+                <option value="Normale">Normale</option>
+                <option value="Basse" selected>Basse</option>
+            </select>
+        </div>
+          
+    <div class="mm">
+            <div class="col-sm-4 col-md-4 col-lg-4">
+                <label style="color: beige;"><b>Membres :</b></label>
+                
+                <!-- Champ de recherche -->
+                <input 
+                  type="text"  
+                  class="mme"
+                  placeholder="Rechercher un membre ..."
+                  [(ngModel)]="searchTerm" name="searchTerm" 
+                  (input)="filterMembers()" 
+                />
+              
+                <!-- Liste des membres filtrés -->
+                <div *ngIf="searchTerm!=''"><div *ngFor="let m of filteredMembers">
+                  <input 
+                    type="checkbox" 
+                    [value]="m" 
+                    (change)="onCheckboxChange($event, m)" 
+                    [checked]="selectedMembres.includes(m)"
+                  />
+                  <label style="color: beige;">{{ m }} </label>
+                </div></div>
+              
+                <!-- Liste des membres sélectionnés -->
+                <div class="selected-members">
+                  <span 
+                    *ngFor="let member of selectedMembres" 
+                    class="badge badge-primary m-1">
+                    {{ member }} 
+                    <button style="color:brown;opacity: 3;size: 35px;" type="button"   class="btn-close" aria-label="Close" (click)="removeMember(member)"><b>X</b></button>
+                  </span>
+                </div>
+              </div></div>
+              
+                  
+                 
+                          
+    
+            <div class="mt-8">
+                <button type="submit" class="btn btn-success" [disabled]="form.invalid || !isDateValid">Ajouter</button>
+                <button type="button" routerLink="/project/detailsproject/kan/{{idd}}" style="align-content: center;background-color: beige;color: black;border: black;" class="btn btn-success">Retourner</button>
+            </div>
+        </form>
+    </div>
+    <div class="stars">
+      <div class="star"></div>
+      <div class="star"></div>
+      <div class="star"></div>
+      <div class="star"></div>
+      <div class="star"></div>
+      <div class="star"></div>
+      <div class="star"></div>
+      <div class="star"></div>
+      <div class="star"></div>
+      <div class="star"></div>
+      <div class="star"></div>
+      <div class="star"></div>
+      <div class="star"></div>
+      <div class="star"></div>
+      <div class="star"></div>
+      <div class="star"></div>
+      <div class="star"></div>
+      <div class="star"></div>
+      <div class="star"></div>
+      <div class="star"></div>
+      <div class="star"></div>
+      <div class="star"></div>
+      <div class="star"></div>
+      <div class="star"></div>
+      <div class="star"></div>
+      <div class="star"></div>
+      <div class="star"></div>
+      <div class="star"></div>
+      <div class="star"></div>
+      <div class="star"></div>
+      <div class="star"></div>
+      <div class="star"></div>
+      <div class="star"></div>
+      <div class="star"></div>
+      <div class="star"></div>
+      <div class="star"></div>
+      <div class="star"></div>
+      <div class="star"></div>
+      <div class="star"></div>
+      <div class="star"></div>
+      <div class="star"></div>
+      <div class="star"></div>
+      <div class="star"></div>
+      <div class="star"></div>
+      <div class="star"></div>
+      <div class="star"></div>
+      <div class="star"></div>
+      <div class="star"></div>
+      <div class="star"></div>
+      <div class="star"></div>
+    </div>
+    </body>
+    

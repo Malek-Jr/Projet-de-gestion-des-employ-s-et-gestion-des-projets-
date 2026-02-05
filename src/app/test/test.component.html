@@ -1,0 +1,62 @@
+
+
+<div>
+    <!-- Formulaire d'ajout de commentaire -->
+    <form (submit)="ajouterCommentaire()">
+      <input type="text" [(ngModel)]="commentData.auteur" name="auteur" placeholder="Votre nom" required />
+      <textarea [(ngModel)]="commentData.contenu" name="contenu" placeholder="Écrivez un commentaire..." required></textarea>
+      <input type="file" (change)="onFileSelected($event)" />
+      <button type="submit" [disabled]="!commentData.auteur || !commentData.contenu">Publier</button>
+    </form>
+  
+    <!-- Liste des commentaires -->
+    <div *ngFor="let commentaire of commentaires">
+      <p>
+        <strong>{{ commentaire.auteur }}</strong> - {{ commentaire.datepub | date }}
+      </p>
+      <p>{{ commentaire.contenu }}</p>
+      
+      <div *ngIf="commentaire.fichier_nom">
+        <!-- Affichage de l'image -->
+       
+    
+        <!-- Lien pour télécharger l'image -->
+        <a *ngIf="isImage(commentaire.fichier_nom)" [href]="'http://localhost/stage2/uploads/' + commentaire.fichier_nom" 
+           [download]="commentaire.fichier_nom">
+           <img height="50px" width="50px" [src]="'http://localhost/stage2/uploads/' + commentaire.fichier_nom" [alt]="commentaire.fichier_nom" />
+        </a>
+        
+        <a *ngIf="isImage(commentaire.fichier_nom)"  (click)="downloadImage(commentaire.fichier_nom)">
+            Télécharger l'image
+          </a>
+          <a *ngIf="ispdf(commentaire.fichier_nom)" [href]="'http://localhost/stage2/uploads/' + commentaire.fichier_nom" 
+           [download]="commentaire.fichier_nom">
+           <img height="50px" width="50px" src="img/pdf.png" [alt]="commentaire.fichier_nom" />
+        </a>
+        
+        <a *ngIf="ispdf(commentaire.fichier_nom)"  (click)="downloadImage(commentaire.fichier_nom)">
+            Télécharger le pdf
+          </a>
+          <div *ngIf="commentaire.fichier_nom && isword(commentaire.fichier_nom)">
+            <img height="50px" width="50px" src="img/word.png" [alt]="commentaire.fichier_nom" />
+            <!-- Lien pour télécharger d'autres types de fichiers -->
+            <a [href]="'http://localhost/stage2/uploads/' + commentaire.fichier_nom" 
+               [download]="commentaire.fichier_nom">
+              Télécharger le fichier word
+            </a>
+          </div>
+          
+      <div *ngIf="commentaire.fichier_nom && !isword(commentaire.fichier_nom)&&!ispdf(commentaire.fichier_nom)&&!isImage(commentaire.fichier_nom)">
+        <img height="50px" width="50px" src="img/file.png" [alt]="commentaire.fichier_nom" />
+        <!-- Lien pour télécharger d'autres types de fichiers -->
+        <a [href]="'http://localhost/stage2/uploads/' + commentaire.fichier_nom" 
+           [download]="commentaire.fichier_nom">
+          Télécharger le fichier
+        </a>
+      </div>
+  </div>
+  <script>
+    // Fonction pour télécharger l'image
+   
+  </script>
+  

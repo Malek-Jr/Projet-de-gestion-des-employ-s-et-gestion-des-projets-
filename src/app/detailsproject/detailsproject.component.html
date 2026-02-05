@@ -1,0 +1,255 @@
+<body>
+  
+
+<div class="container">
+  <div>
+    <h2 style="text-align:center; padding-top: 30px; padding-bottom: 50px;color: beige;">
+      Détails du projet
+    </h2>
+  </div>
+  <div class="text-center" style="padding-top:20px ;padding-left: 20px;">
+    <button type="button"  routerLink="/project/detailsproject/kan/{{b}}"  class="btn btn-success">Voir les taches</button></div>
+    
+  <form #form="ngForm" (ngSubmit)="ajouterCommentaire()" novalidate>
+    <div class="container">
+      <div class="card-body">
+
+        <table width="100%" style="color: beige;">
+          <tr>
+            <th>Nom du projet :</th>
+            <td>{{procourant.nomp}}</td>
+            <th>Date fin :</th>
+            <td>{{procourant.datef}}</td>
+          </tr>
+          <tr>
+            <th>Description :</th>
+            <td>{{procourant.descr}}</td>
+            <th>Date de création :</th>
+            <td>{{procourant.datecrep | date:'yy:MM:yy HH:mm'}}</td>
+          </tr>
+          <tr>
+            <th>Auteur :</th>
+            <td>{{procourant.auteurp}}</td>
+            <th>Date de dernière modification :</th>
+            <td>{{procourant.datemodifp | date:'yy:MM:yy HH:mm'}}</td>
+          </tr>
+          <tr>
+            <th>Date début :</th>
+            <td>{{procourant.dated}}</td>
+            <th>Membres :</th>
+            <td>{{procourant.membres}}</td>
+          </tr>
+        </table>
+      </div>
+      <div *ngIf="procourant.etat != 'En cours'" style="text-align: center;">
+        <h3 style="color: beige;">Projet {{procourant.etat}} !</h3>
+      </div>
+      <div class="comments-section no-print">
+        <h5 style="color: beige;">Commentaires</h5>
+        
+        <!-- Liste des commentaires -->
+        <div class="comment" style="background: radial-gradient(ellipse at bottom, #0d1d31 100%, #0c0d13 100%); color: azure;" *ngFor="let commentaire of commentaires">
+          <p>
+            <strong>{{ commentaire.auteur }}</strong> - {{ commentaire.datepub | date:'yy/MM/yy HH:mm' }}
+          </p>
+          <p [innerHTML]="getContenuAvecRetourALaLigne(commentaire.contenu)"></p>
+
+
+          <div *ngIf="commentaire.fichier_nom">
+            <!-- Affichage de l'image -->
+            <div class="image-container" *ngIf="isImage(commentaire.fichier_nom)">
+              <a [href]="'http://localhost/laravel/mon_projet/public/uploads2/'+commentaire.idp+'/' + commentaire.fichier_nom"  target="_blank"
+                 [download]="commentaire.fichier_nom">
+                 <img height="50px" width="50px" [src]="'http://localhost/laravel/mon_projet/public/uploads2/'+commentaire.idp+'/'  + commentaire.fichier_nom" [alt]="commentaire.fichier_nom" />
+              </a>
+              <a (click)="downloadImage(commentaire.fichier_nom)" class="download-link">
+                Télécharger l'image
+              </a>
+            </div>
+            
+            <!-- Affichage du PDF -->
+            <a class="image-container" target="_blank" *ngIf="ispdf(commentaire.fichier_nom)" [href]="'http://localhost/laravel/mon_projet/public/uploads2/'+commentaire.idp+'/'  + commentaire.fichier_nom" 
+               >
+               <img height="50px" width="50px" src="img/pdf.png" [alt]="commentaire.fichier_nom" />
+            </a>
+            <a *ngIf="ispdf(commentaire.fichier_nom)" class="download-link" (click)="downloadImage(commentaire.fichier_nom)">
+              Télécharger le pdf
+            </a>
+            
+            <!-- Affichage du fichier Word -->
+            <div class="ao" *ngIf="isword(commentaire.fichier_nom)">
+              <img height="50px" width="50px" src="img/word.png" [alt]="commentaire.fichier_nom" />
+              <a [href]="'http://localhost/laravel/mon_projet/public/uploads2/'+commentaire.idp+'/'  + commentaire.fichier_nom" 
+                 [download]="commentaire.fichier_nom" class="download-link">
+                Télécharger le fichier word
+              </a>
+            </div>
+            <div class="ao" *ngIf="ispower(commentaire.fichier_nom)">
+              <img height="50px" width="50px" src="img/powerpoint.png" [alt]="commentaire.fichier_nom" />
+              <a [href]="'http://localhost/laravel/mon_projet/public/uploads2/'+commentaire.idp+'/'  + commentaire.fichier_nom" 
+                 [download]="commentaire.fichier_nom" class="download-link">
+                Télécharger le fichier powerpoint
+              </a>
+            </div>
+            <div class="ao" *ngIf="isexcel(commentaire.fichier_nom)">
+              <img height="50px" width="50px" src="img/excel.png" [alt]="commentaire.fichier_nom" />
+              <a [href]="'http://localhost/laravel/mon_projet/public/uploads2/'+commentaire.idp+'/'  + commentaire.fichier_nom" 
+                 [download]="commentaire.fichier_nom" class="download-link">
+                Télécharger le fichier excel
+              </a>
+            </div>
+
+            <!-- Affichage d'autres types de fichiers -->
+            <div class="ao"  *ngIf="commentaire.fichier_nom && !isword(commentaire.fichier_nom) && !ispdf(commentaire.fichier_nom) && !isImage(commentaire.fichier_nom) && !ispower(commentaire.fichier_nom) && !isexcel(commentaire.fichier_nom)">
+              <img height="50px" width="50px" src="img/file.png" [alt]="commentaire.fichier_nom" />
+              <a [href]="'http://localhost/laravel/mon_projet/public/uploads2/'+commentaire.idp+'/'  + commentaire.fichier_nom" 
+                 [download]="commentaire.fichier_nom" class="download-link">
+                Télécharger le fichier
+              </a>
+            </div>
+          </div>
+
+          <button
+            *ngIf="procourant.etat == 'En cours' && (auth.userCourant == procourant.auteurp || auth.testerAdmin())"
+            type="button"
+            class="delete-btn"
+            (click)="deleteComment(commentaire.idc, commentaire.idp)">
+            Supprimer
+          </button>
+        </div>
+
+        <!-- Ajouter un commentaire -->
+       <!-- Ajouter un commentaire -->
+       <h5 *ngIf="movieServ.message != ''" style="text-align:center; size: 7px; color: green">
+        {{movieServ.message}}
+      </h5>
+<div *ngIf="procourant.etat == 'En cours'" class="add-comment">
+  
+  <textarea style="background-color:rgb(8, 8, 8);"
+    required
+    placeholder="Écrivez un commentaire..."
+    name="cont"
+    [(ngModel)]="contentText"
+    rows="4" cols="50">
+  </textarea>
+  
+  <!-- Bouton pour sélectionner des fichiers -->
+  <div class="action-section">
+    <!-- Boutons Ajouter et Publier -->
+    <div class="button-container">
+      <button type="button" class="btn" (click)="fileInput.click()">Ajouter une pièce jointe</button>
+      <input
+        #fileInput
+        type="file"
+        (change)="onFileSelected($event)"
+        multiple
+        accept=".jpg,.png,.pdf,.docx,.pptx,.jpeg,.gif,.xlsx"
+        style="display: none;">
+      
+      <button class="btn" [disabled]=" !contentText.trim() && attachedFiles.length === 0" (click)="ajouterCommentaire()">Publier</button>
+    </div>
+  
+    <!-- Affichage des fichiers sélectionnés -->
+    <div class="attached-files">
+      <div *ngFor="let file of attachedFiles; let i = index" class="file-preview">
+        <span class="delete-icon" (click)="removeFile(i)">x</span>
+        <div *ngIf="isImage(file.name)">
+          <img [src]="fileUrl(file)" alt="Preview" height="30" width="30">
+        </div>
+
+        <div *ngIf="isexcel(file.name)">
+          <img src="img/excel.png" alt="Excel" height="30" width="30">
+        </div>
+        <div *ngIf="ispower(file.name)">
+          <img src="img/powerpoint.png" alt="Powerpoint" height="30" width="30">
+        </div>
+
+        
+        <div *ngIf="ispdf(file.name)">
+          <img src="img/pdf.png" alt="PDF" height="30" width="30">
+        </div>
+        <div *ngIf="isword(file.name)">
+          <img src="img/word.png" alt="Word" height="30" width="30">
+        </div>
+        <div *ngIf="!isImage(file.name) && !ispdf(file.name) && !isword(file.name) && !isexcel(file.name) && !ispower(file.name)">
+          <img src="img/file.png" alt="File" height="30" width="30">
+        </div>
+        <span class="file-name" style="color:  azure;">{{file.name}}</span>
+      </div>
+    </div>
+  </div></div>
+  
+
+
+        <div class="add-comment">
+          <button
+            type="submit"
+            class="btn no-print"
+            routerLink="/project"
+            style="align-content: center; background-color: beige; color: black; border: black; margin: 20px 20px 20px 0px;">
+            Retourner
+          </button>
+          <button
+            type="button"
+            class="btn no-print"
+            (click)="imprimerec()"
+            style="align-content: center; background-color: beige; color: black; border: black; margin: 20px 20px 20px 0px;">
+            Imprimer
+          </button>
+        </div>
+      </div>
+    </div>
+  </form>
+</div><div class="stars no-print">
+  <div class="star"></div>
+  <div class="star"></div>
+  <div class="star"></div>
+  <div class="star"></div>
+  <div class="star"></div>
+  <div class="star"></div>
+  <div class="star"></div>
+  <div class="star"></div>
+  <div class="star"></div>
+  <div class="star"></div>
+  <div class="star"></div>
+  <div class="star"></div>
+  <div class="star"></div>
+  <div class="star"></div>
+  <div class="star"></div>
+  <div class="star"></div>
+  <div class="star"></div>
+  <div class="star"></div>
+  <div class="star"></div>
+  <div class="star"></div>
+  <div class="star"></div>
+  <div class="star"></div>
+  <div class="star"></div>
+  <div class="star"></div>
+  <div class="star"></div>
+  <div class="star"></div>
+  <div class="star"></div>
+  <div class="star"></div>
+  <div class="star"></div>
+  <div class="star"></div>
+  <div class="star"></div>
+  <div class="star"></div>
+  <div class="star"></div>
+  <div class="star"></div>
+  <div class="star"></div>
+  <div class="star"></div>
+  <div class="star"></div>
+  <div class="star"></div>
+  <div class="star"></div>
+  <div class="star"></div>
+  <div class="star"></div>
+  <div class="star"></div>
+  <div class="star"></div>
+  <div class="star"></div>
+  <div class="star"></div>
+  <div class="star"></div>
+  <div class="star"></div>
+  <div class="star"></div>
+  <div class="star"></div>
+  <div class="star"></div>
+</div>
+</body>

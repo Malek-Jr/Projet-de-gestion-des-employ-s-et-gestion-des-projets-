@@ -1,0 +1,10 @@
+body {
+    background-image: url('/img/back.jpg');
+    background-size: cover; /* L'image couvre toute la surface disponible */
+    background-position: center center; /* Centrer l'image dans la page */
+    background-attachment: fixed; /* L'image reste fixe lors du défilement */
+    height: 92.5vh; /* Assurer que la hauteur couvre toute la fenêtre */
+    margin: 0; /* Supprimer les marges par défaut du body */
+  }
+  
+    

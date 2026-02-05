@@ -1,0 +1,76 @@
+<head> <link href="https://fonts.googleapis.com/css?family=Lato:300,400,700" rel="stylesheet" type="text/css"></head>
+<style>
+    input[type="number"]::-webkit-outer-spin-button,
+    input[type="number"]::-webkit-inner-spin-button {
+        -webkit-appearance: none;
+        margin: 0;
+    }
+  
+   
+  </style>
+<body>
+    
+  
+<div class="container">
+  
+    <div class="card-body">
+    <h1 style="text-align:center;padding-top: 30px;padding-bottom: 30px;color: beige;">Connexion</h1><br>
+    <h5 *ngIf="authServ.messs!='' " style="text-align:center; size: 10px;color: green">{{authServ.messs}}</h5>
+    <div class="container mt-5" >
+    <div class="row justify-content-md-center">
+    <div class="col-md-6" >
+    <form >
+    <div class="form-group" style="padding-bottom:50px ;">
+    <label style="color: beige;" >Identifiant(CIN) *</label>
+    <input  (change)="reset()" type="number" name="identi" class="form-control" [(ngModel)]="User.identi"
+    minlength="5" required>
+    </div>
+    <div class="form-group">
+    <label style="color: beige;" >Mot de passe *</label>
+    
+    <input type="password" [type]="isPasswordVisible ? 'text' : 'password'"  (change)="reset()" name="mdp" [(ngModel)]="User.mdp" class="form-control" minlength="6" required> <div class="text-center" style="padding-top:40px ;">
+        <button type="button" class="btn" routerLink="/mdp" style="position: absolute;top: 375px;right: 210px;">
+            <strong>Mot de passe oublié ?</strong>
+            <div id="container-stars">
+              <div id="stars"></div>
+            </div>
+          
+            <div id="glow">
+              <div class="circle"></div>
+              <div class="circle"></div>
+            </div>
+          </button>
+    </div>
+    <button
+            type="button"
+            (click)="isPasswordVisible = !isPasswordVisible"
+            class="btn-light"
+            style="position: absolute; left: 1000px;top: 385px; border: none; background: none;">
+            {{ isPasswordVisible ? '👁️' : '👁️‍🗨️' }}
+          </button>
+         
+    </div>
+    <div *ngIf="erreur==true" class="text-err">
+        <p style="color: red;">Login et/ou mot de passe incorrect</p>
+        </div>
+    <div class="text-center" style="padding-top:40px ;">
+        <button type="button" (click)="connected()" class="btn" style="position: absolute;top: 500px;right: 650px;"  >
+            <strong>Se Connecter</strong>
+            <div id="container-stars">
+              <div id="stars"></div>
+            </div>
+          
+            <div id="glow">
+              <div class="circle"></div>
+              <div class="circle"></div>
+            </div>
+          </button>
+</div>
+</form>
+</div>
+</div>
+</div>
+</div>
+</div>
+
+</body>

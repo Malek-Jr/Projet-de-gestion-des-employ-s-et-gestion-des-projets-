@@ -1,0 +1,117 @@
+<body>
+    
+
+    <div class="container">
+        
+        <div class="card-body">
+        <h1 style="text-align:center; padding-top: 30px;padding-bottom: 50px;color: beige;">Liste des projets</h1>
+        <h5 *ngIf="proserv.message!=''" style="text-align:center; size: 10px;color: green">{{proserv.message}}</h5>
+        <div  class="form-group row">
+            <label for="saisieTitre" class="col-sm-3 col-form-label"></label>
+            <div  class="col-sm-4">
+            <input type="text" class="form-control" id="saisieTitre" #titre placeholder="Chercher ici.."
+            (keyup)="chercherp($event)">
+            </div>
+            </div>
+        <table width="100%" style="color: beige;">
+        <thead>
+        <tr>
+       
+        <th (click)="trier()">Nom du projet <span *ngIf="isAsc" class="arrow-up">↑</span>
+            <span *ngIf="!isAsc" class="arrow-down">↓</span></th>
+        <th>Auteur</th>
+        <th>Date début</th>
+        <th>Date fin</th>
+        <th>Etat</th>
+        <th>Commentaires </th>
+        <th>Membres </th>
+        
+        <th >Action</th>
+        </tr>
+        </thead>
+        <tbody *ngFor="let i of tab_pro">
+        <tr>
+        
+        <td>{{i.nomp}}</td>
+        <td>{{i.auteurp}}</td>
+        <td>{{i.dated}}</td>
+        <td>{{i.datef}}</td>
+        <td>{{i.etat}}</td>
+        <td>{{ nbCommentsMap[i.idp] }}</td>
+        <td>{{ i.membres.split(',').length }}</td>
+       
+        
+       
+        
+        <td >
+            <a class="btn btn-danger" style="background-color: aqua;padding: 4px;"  [routerLink]="['/project/detailsproject',i.idp]"> <img  src="img/detail.png" height="27" width="27"></a>
+            <a  *ngIf="authServ.userCourant==i.auteurp ||authServ.testerAdmin()" style="padding: 4px;" class="btn btn-warning" [routerLink]="['/project/updateproject',i.idp]">
+                <img  src="img/edit.png" height="27" width="27">
+               </a> 
+               <a *ngIf="authServ.userCourant==i.auteurp ||authServ.testerAdmin()" style="padding: 4px;" class="btn btn-danger"  (click)="supppro(i)"> <img src="img/delete.png" height="27" width="27"></a>
+            </td>
+        </tr>
+        </tbody>
+        </table>
+        <div class="pagination" style="text-align: center;align-content: center; padding-top: 20px;">
+            <button (click)="changePage(page - 1)" [disabled]="page <= 1" style="color: black;">Précédent</button>
+            <span style="color: beige;">Page {{ page }} sur {{ totalPages }}</span>
+            <button (click)="changePage(page + 1)" [disabled]="page >= totalPages" style="color:black;">Suivant</button>
+          </div>
+        <div class="text-center" style="padding-top:40px ;">
+        <button type="button"  routerLink="/project/addproject"  class="btn btn-success">Ajouter un projet</button></div>
+        </div>
+        
+    </div><div class="stars">
+        <div class="star"></div>
+        <div class="star"></div>
+        <div class="star"></div>
+        <div class="star"></div>
+        <div class="star"></div>
+        <div class="star"></div>
+        <div class="star"></div>
+        <div class="star"></div>
+        <div class="star"></div>
+        <div class="star"></div>
+        <div class="star"></div>
+        <div class="star"></div>
+        <div class="star"></div>
+        <div class="star"></div>
+        <div class="star"></div>
+        <div class="star"></div>
+        <div class="star"></div>
+        <div class="star"></div>
+        <div class="star"></div>
+        <div class="star"></div>
+        <div class="star"></div>
+        <div class="star"></div>
+        <div class="star"></div>
+        <div class="star"></div>
+        <div class="star"></div>
+        <div class="star"></div>
+        <div class="star"></div>
+        <div class="star"></div>
+        <div class="star"></div>
+        <div class="star"></div>
+        <div class="star"></div>
+        <div class="star"></div>
+        <div class="star"></div>
+        <div class="star"></div>
+        <div class="star"></div>
+        <div class="star"></div>
+        <div class="star"></div>
+        <div class="star"></div>
+        <div class="star"></div>
+        <div class="star"></div>
+        <div class="star"></div>
+        <div class="star"></div>
+        <div class="star"></div>
+        <div class="star"></div>
+        <div class="star"></div>
+        <div class="star"></div>
+        <div class="star"></div>
+        <div class="star"></div>
+        <div class="star"></div>
+        <div class="star"></div>
+      </div></body>
+    

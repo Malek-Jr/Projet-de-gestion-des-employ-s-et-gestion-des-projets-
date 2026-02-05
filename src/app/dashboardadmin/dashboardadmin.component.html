@@ -1,0 +1,175 @@
+<body>
+    
+
+<div class="container">
+    
+    <div class="card-body">
+    <h1 style="text-align:center;padding-top: 30px;padding-bottom: 50px;color: beige;">Accueil</h1><br>
+    <div class="row">
+    <div class="col-md-3">
+    
+    <div class="card-body ">
+    <div class="row">
+    <div class="col-5">
+        
+        <img src="img/medin.png"  height="140" width="270">
+    </div>
+    
+    
+    </div>
+    
+    </div>
+    </div>
+    <div *ngIf="authServ.testerAdmin()==true" class="col-md-3">
+    <div class="card card-stats text-white bg-primary">
+    <div class="card-body ">
+    <div class="row">
+    <div class="col-5">
+    <div class="icon-big text-center">
+        <img src="img/user.png" class="card-img-top" height="140" width="50">
+    </div>
+    </div>
+    <div class="col-7 d-flex align-items-center">
+    <div class="numbers">
+        <p class="card-category" *ngIf="authServ.testerAdmin()==true" >Nb Employés Total</p>
+        <h4 class="card-title">{{k}}</h4>
+    </div>
+    </div>
+    </div>
+    </div>
+    </div>
+    </div>
+
+
+    <div *ngIf="authServ.testerAdmin()!=true" class="col-md-3">
+        <div class="card card-stats text-white bg-primary">
+        <div class="card-body ">
+        <div class="row">
+        <div class="col-5">
+        <div class="icon-big text-center">
+            <img src="img/comments.png" class="card-img-top" height="140" width="50">
+        </div>
+        </div>
+        <div class="col-7 d-flex align-items-center">
+        <div class="numbers">
+            <p class="card-category" *ngIf="authServ.testerAdmin()!=true" >Nb des commentaires </p>
+            <h4 class="card-title">{{c}}</h4>
+        </div>
+        </div>
+        </div>
+        </div>
+        </div>
+        </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <div class="col-md-3">
+    <div class="card card-stats text-white bg-warning">
+    <div class="card-body">
+    <div class="row">
+    <div class="col-5">
+    <div class="icon-big text-center">
+        <img src="img/direct.png" class="card-img-top" height="140" width="50">
+    </div>
+    </div>
+    <div class="col-7 d-flex align-items-center">
+    <div class="numbers">
+        <p class="card-category" *ngIf="authServ.testerAdmin()==true" >Nb Projets Total</p>
+        <p class="card-category" *ngIf="authServ.testerAdmin()==false" >Nb Projets</p>
+        <h4 class="card-title">{{v}}</h4>
+    </div>
+    </div>
+    </div>
+    </div>
+</div>
+</div>
+<div class="col-md-3">
+<div class="card card-stats text-white bg-success">
+<div class="card-body ">
+<div class="row">
+<div class="col-5">
+<div class="icon-big text-center">
+    <img src="img/rate.png" class="card-img-top" height="140" width="50">
+</div>
+</div>
+<div class="col-7 d-flex align-items-center">
+<div class="numbers">
+    <p class="card-category"  >Projets Réalisés : <b>{{pr}}</b></p>
+    <p class="card-category"  >Projets En Cours : <b>{{pec}}</b></p>
+    <p class="card-category"  >Projets Annulés : <b>{{pa}}</b></p>
+</div>
+</div>
+</div>
+</div>
+</div>
+
+</div>
+</div>
+</div>
+</div><div class="stars">
+    <div class="star"></div>
+    <div class="star"></div>
+    <div class="star"></div>
+    <div class="star"></div>
+    <div class="star"></div>
+    <div class="star"></div>
+    <div class="star"></div>
+    <div class="star"></div>
+    <div class="star"></div>
+    <div class="star"></div>
+    <div class="star"></div>
+    <div class="star"></div>
+    <div class="star"></div>
+    <div class="star"></div>
+    <div class="star"></div>
+    <div class="star"></div>
+    <div class="star"></div>
+    <div class="star"></div>
+    <div class="star"></div>
+    <div class="star"></div>
+    <div class="star"></div>
+    <div class="star"></div>
+    <div class="star"></div>
+    <div class="star"></div>
+    <div class="star"></div>
+    <div class="star"></div>
+    <div class="star"></div>
+    <div class="star"></div>
+    <div class="star"></div>
+    <div class="star"></div>
+    <div class="star"></div>
+    <div class="star"></div>
+    <div class="star"></div>
+    <div class="star"></div>
+    <div class="star"></div>
+    <div class="star"></div>
+    <div class="star"></div>
+    <div class="star"></div>
+    <div class="star"></div>
+    <div class="star"></div>
+    <div class="star"></div>
+    <div class="star"></div>
+    <div class="star"></div>
+    <div class="star"></div>
+    <div class="star"></div>
+    <div class="star"></div>
+    <div class="star"></div>
+    <div class="star"></div>
+    <div class="star"></div>
+    <div class="star"></div>
+  </div></body>

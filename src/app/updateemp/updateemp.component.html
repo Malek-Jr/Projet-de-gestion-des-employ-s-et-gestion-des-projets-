@@ -1,0 +1,113 @@
+<body>
+    <style>
+        input[type="number"]::-webkit-outer-spin-button,
+        input[type="number"]::-webkit-inner-spin-button {
+            -webkit-appearance: none;
+            margin: 0;
+        }
+      
+       
+      </style>
+
+<div class="container">
+    <div>
+    <h2 style="text-align:center; padding-top: 30px;padding-bottom: 30px;color: beige;">Modifier un employé</h2>
+    <h5 *ngIf="movieServ.message2!=''" style="text-align:center; size: 10px;color: rgb(179, 15, 34);">{{movieServ.message2}}</h5>
+    </div>
+    <form #form="ngForm" (ngSubmit)="modifemp()" novalidate>
+        
+           
+            <div class="col-sm-4 col-md-4 col-lg-4" >
+            <label style="color: beige;"><b>Nom* :</b></label>
+            <input type="text" required   [(ngModel)]="empcourant.nom" name="nom" class="form-control" #nom="ngModel">
+            <div *ngIf="nom.invalid && nom.touched" class="text-danger">Nom requis !</div>
+            </div>
+            <div class="col-sm-4 col-md-4 col-lg-4">
+                <label style="color: beige;"><b>Prénom* :</b></label>
+                <input type="text" required  [(ngModel)]="empcourant.prenom" name="prenom" class="form-control"  #prenom="ngModel">
+                <div *ngIf="prenom.invalid && prenom.touched" class="text-danger">Prénom requis !</div>
+               </div> 
+            <div class="col-sm-4 col-md-4 col-lg-4">
+            <label style="color: beige;"><b>Identifiant* :</b></label>
+            <input type="text"  required   [(ngModel)]="empcourant.identi" name="identifiant" class="form-control" #identifiant="ngModel">
+            <div *ngIf="(identifiant.invalid || !isCINValid()) && identifiant.touched" class="text-danger">8 chiffres nécessaire !</div>
+            </div>
+            <div class="col-sm-4 col-md-4 col-lg-4">
+            <label style="color: beige;"><b>Mot de passe* :</b></label>
+            <input  [type]="isPasswordVisible ? 'text' : 'password'"  type="password" pattern="^(?=.*[a-zA-Z])(?=.*[0-9])[a-zA-Z0-9]{8,}$" required  [(ngModel)]="empcourant.mdp"  name="mdp" class="form-control" #mdp="ngModel">
+            <button
+            type="button"
+            (click)="isPasswordVisible = !isPasswordVisible"
+            class="btn btn-light"
+            style="position: absolute; left: 480px;top: 450px; border: none; background: none;">
+            {{ isPasswordVisible ? '👁️' : '👁️‍🗨️' }}
+          </button>
+  <div *ngIf="mdp.invalid && mdp.touched" class="text-danger">Mot de passe trés courte(8 caractères minimum chiffres et lettres)!</div>
+            </div>
+            <div class="col-sm-2 col-md-2 col-lg-2">
+            <label style="color: beige;"><b>Fonction* :</b></label>
+            <input type="text" required [(ngModel)]="empcourant.fonction" name="focntion" class="form-control" #fonction="ngModel">
+            <div *ngIf="fonction.invalid && fonction.touched" class="text-danger">Fonction requise !</div>
+            </div>
+            
+            <div class="mt-2">
+            <button type="submit"  [disabled]="form.invalid || !isCINValid() " class="btn btn-success">Modifer</button>
+                <button type="submit"  routerLink="/employe" style="align-content: center;background-color: beige;color: black;border: black;"  class="btn btn-success">Retourner
+                
+            </button>
+            </div>
+            </form>
+           </div> <div class="stars">
+            <div class="star"></div>
+            <div class="star"></div>
+            <div class="star"></div>
+            <div class="star"></div>
+            <div class="star"></div>
+            <div class="star"></div>
+            <div class="star"></div>
+            <div class="star"></div>
+            <div class="star"></div>
+            <div class="star"></div>
+            <div class="star"></div>
+            <div class="star"></div>
+            <div class="star"></div>
+            <div class="star"></div>
+            <div class="star"></div>
+            <div class="star"></div>
+            <div class="star"></div>
+            <div class="star"></div>
+            <div class="star"></div>
+            <div class="star"></div>
+            <div class="star"></div>
+            <div class="star"></div>
+            <div class="star"></div>
+            <div class="star"></div>
+            <div class="star"></div>
+            <div class="star"></div>
+            <div class="star"></div>
+            <div class="star"></div>
+            <div class="star"></div>
+            <div class="star"></div>
+            <div class="star"></div>
+            <div class="star"></div>
+            <div class="star"></div>
+            <div class="star"></div>
+            <div class="star"></div>
+            <div class="star"></div>
+            <div class="star"></div>
+            <div class="star"></div>
+            <div class="star"></div>
+            <div class="star"></div>
+            <div class="star"></div>
+            <div class="star"></div>
+            <div class="star"></div>
+            <div class="star"></div>
+            <div class="star"></div>
+            <div class="star"></div>
+            <div class="star"></div>
+            <div class="star"></div>
+            <div class="star"></div>
+            <div class="star"></div>
+          </div>
+             
+</body>

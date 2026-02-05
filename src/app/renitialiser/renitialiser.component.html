@@ -1,0 +1,135 @@
+<style>
+    input[type="number"]::-webkit-outer-spin-button,
+    input[type="number"]::-webkit-inner-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+    }
+  </style>
+  
+  <body>
+    <div class="container">
+      <div class="card-body">
+        <h1 style="text-align: center; padding: 50px 0;color: beige;">Réinitialisation de mot de passe</h1>
+        <br />
+        <div class="container mt-5">
+          <div class="row justify-content-md-center">
+            <div class="col-md-6">
+              <form #resetForm="ngForm">
+                <div class="form-group">
+                  <label style="padding-bottom: 20px;color: beige;" for="password"><b>Nouveau mot de passe* :</b></label>
+                  <input
+                  [type]="isPasswordVisible1 ? 'text' : 'password'"
+                    id="password"
+                    name="password"
+                    [(ngModel)]="password"
+                    #passwordInput="ngModel"
+                    required
+                    class="form-control"
+                    pattern="^(?=.*[a-zA-Z])(?=.*[0-9])[a-zA-Z0-9]{8,}$"
+                  /><button
+                  type="button"
+                  (click)="isPasswordVisible1 = !isPasswordVisible1"
+                  class="btn btn-light"
+                  style="position: absolute; left: 1000px;top: 330px; border: none; background: none;">
+                  {{ isPasswordVisible1 ? '👁️' : '👁️‍🗨️' }}
+                </button>
+                  <div *ngIf="passwordInput.invalid && passwordInput.touched" class="text-danger">
+                    Mot de passe trés courte(8 caractères minimum chiffres et lettres) !
+                  </div>
+                </div>
+  
+                <div class="form-group" style="padding-bottom: 50px;">
+                  <label style="padding-top: 50px;padding-bottom: 20px;color: beige;" for="confirmPassword"><b>Confirmer le mot de passe* :</b></label>
+                  <input
+                  [type]="isPasswordVisible2 ? 'text' : 'password'"
+                    id="confirmPassword"
+                    name="confirmPassword"
+                    [(ngModel)]="confirmPassword"
+                    #confirmPasswordInput="ngModel"
+                    required
+                    class="form-control" 
+                  /><button
+                  type="button"
+                  (click)="isPasswordVisible2 = !isPasswordVisible2"
+                  class="btn btn-light"
+                  style="position: absolute; left: 1000px;top: 460px; border: none; background: none;">
+                  {{ isPasswordVisible2 ? '👁️' : '👁️‍🗨️' }}
+                </button>
+                  <div
+                    *ngIf="confirmPassword !== password && confirmPasswordInput.touched"
+                    class="text-danger"
+                  >
+                    Les mots de passe ne correspondent pas.
+                  </div>
+                </div>
+  
+                <div class="text-center" style="padding-top: 40px;">
+                    
+                  <button
+                    type="button"
+                    [disabled]="resetForm.invalid || confirmPassword !== password"
+                    (click)="resetPassword()"
+                    class="btn btn-success"
+                  >
+                    Réinitialiser le mot de passe
+                  </button>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div><div class="stars">
+      <div class="star"></div>
+      <div class="star"></div>
+      <div class="star"></div>
+      <div class="star"></div>
+      <div class="star"></div>
+      <div class="star"></div>
+      <div class="star"></div>
+      <div class="star"></div>
+      <div class="star"></div>
+      <div class="star"></div>
+      <div class="star"></div>
+      <div class="star"></div>
+      <div class="star"></div>
+      <div class="star"></div>
+      <div class="star"></div>
+      <div class="star"></div>
+      <div class="star"></div>
+      <div class="star"></div>
+      <div class="star"></div>
+      <div class="star"></div>
+      <div class="star"></div>
+      <div class="star"></div>
+      <div class="star"></div>
+      <div class="star"></div>
+      <div class="star"></div>
+      <div class="star"></div>
+      <div class="star"></div>
+      <div class="star"></div>
+      <div class="star"></div>
+      <div class="star"></div>
+      <div class="star"></div>
+      <div class="star"></div>
+      <div class="star"></div>
+      <div class="star"></div>
+      <div class="star"></div>
+      <div class="star"></div>
+      <div class="star"></div>
+      <div class="star"></div>
+      <div class="star"></div>
+      <div class="star"></div>
+      <div class="star"></div>
+      <div class="star"></div>
+      <div class="star"></div>
+      <div class="star"></div>
+      <div class="star"></div>
+      <div class="star"></div>
+      <div class="star"></div>
+      <div class="star"></div>
+      <div class="star"></div>
+      <div class="star"></div>
+    </div>
+  </body>
+  

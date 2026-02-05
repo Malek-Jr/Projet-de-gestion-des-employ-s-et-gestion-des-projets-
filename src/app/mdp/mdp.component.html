@@ -1,0 +1,118 @@
+<style>
+    input[type="number"]::-webkit-outer-spin-button,
+    input[type="number"]::-webkit-inner-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+    }
+  </style>
+  
+  <body>
+    <div class="container">
+      <div class="card-body">
+        <h1 style="text-align: center; padding: 50px 0;color: beige;">Réinitialisation de mot de passe</h1>
+        <h5 *ngIf="mess!='' " style="text-align:center; size: 10px;color:red">{{mess}}</h5>
+        <br />
+        <div class="container mt-5">
+          <div class="row justify-content-md-center">
+            <div class="col-md-6">
+              <form #resetForm="ngForm">
+                <div class="form-group" style="padding-bottom: 50px;">
+                  <label style="padding-bottom: 30px;color: beige;" for="email"><b>Email * :</b></label>
+                  <input
+                    type="email" placeholder="Tapper l'email de votre compte..."
+                    id="email"
+                    name="email"
+                    [(ngModel)]="email"
+                    #emailInput="ngModel"
+                    required
+                    class="form-control"
+                    pattern="^[^@]+@[^@]+\.[^@]+$"
+                  />
+                  <div *ngIf="emailInput.invalid && emailInput.touched" class="text-danger">
+                    Email invalide ! (&#64;...)
+                  </div>
+                </div>
+  
+                <div class="text-center" style="padding-top: 150px;">
+                  <button
+                    type="button" style="color: black;background-color: bisque;border-color: black;margin-right: 70px;"
+                    routerLink="/connect"
+                    class="btn btn-success"
+                    
+                  >
+                    Retourner
+                  </button>
+                  <button
+                    type="button"
+                    [disabled]="resetForm.invalid"
+                    (click)="resetPassword()"
+                    class="btn btn-success"
+                  >
+                    Réinitialiser le mot de passe
+                  </button>
+                </div>
+                
+                
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  
+   
+  
+    <div class="stars">
+      <div class="star"></div>
+      <div class="star"></div>
+      <div class="star"></div>
+      <div class="star"></div>
+      <div class="star"></div>
+      <div class="star"></div>
+      <div class="star"></div>
+      <div class="star"></div>
+      <div class="star"></div>
+      <div class="star"></div>
+      <div class="star"></div>
+      <div class="star"></div>
+      <div class="star"></div>
+      <div class="star"></div>
+      <div class="star"></div>
+      <div class="star"></div>
+      <div class="star"></div>
+      <div class="star"></div>
+      <div class="star"></div>
+      <div class="star"></div>
+      <div class="star"></div>
+      <div class="star"></div>
+      <div class="star"></div>
+      <div class="star"></div>
+      <div class="star"></div>
+      <div class="star"></div>
+      <div class="star"></div>
+      <div class="star"></div>
+      <div class="star"></div>
+      <div class="star"></div>
+      <div class="star"></div>
+      <div class="star"></div>
+      <div class="star"></div>
+      <div class="star"></div>
+      <div class="star"></div>
+      <div class="star"></div>
+      <div class="star"></div>
+      <div class="star"></div>
+      <div class="star"></div>
+      <div class="star"></div>
+      <div class="star"></div>
+      <div class="star"></div>
+      <div class="star"></div>
+      <div class="star"></div>
+      <div class="star"></div>
+      <div class="star"></div>
+      <div class="star"></div>
+      <div class="star"></div>
+      <div class="star"></div>
+      <div class="star"></div>
+    </div> 
+  </body>
+  

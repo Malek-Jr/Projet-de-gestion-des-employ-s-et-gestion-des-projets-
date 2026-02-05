@@ -1,0 +1,12 @@
+.active-link {
+    color: #922b12; /* Change la couleur du texte */
+    font-weight:bold;
+    
+}
+@media print {
+    .no-print {
+      display: none; /* Masque l'élément lors de l'impression */
+    }
+
+
+}

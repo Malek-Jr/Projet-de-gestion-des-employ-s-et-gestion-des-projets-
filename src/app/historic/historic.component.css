@@ -1,0 +1,67 @@
+table, th, td {
+    border: 1px solid black;
+    border-collapse: collapse;
+    margin-top: 50px;
+    }
+    th, td {
+    padding: 5px;
+    text-align: center;
+    }
+    h1 {
+    text-align: center;
+    padding-bottom: 10px;
+    }
+    body {
+        background-image: url('/img/back.jpg');
+        background-size: cover; /* L'image couvre toute la surface disponible */
+        background-position: center center; /* Centrer l'image dans la page */
+        background-attachment: fixed; /* L'image reste fixe lors du défilement */
+        height: 92.5vh; /* Assurer que la hauteur couvre toute la fenêtre */
+        margin: 0; /* Supprimer les marges par défaut du body */
+      }
+      td a {
+        margin-right: 10px; /* Ajoute un espace entre les éléments */
+    }
+    .text-center {
+        position: absolute; 
+        top: 120px;
+         
+        left: 90px; 
+        justify-items: center;        /* Utilise Flexbox pour la mise en page */
+        justify-content: center;  /* Centre le bouton horizontalement */
+        align-items: center;      /* Centre le bouton verticalement */
+                    /* Prend toute la hauteur de l'écran */
+      }
+      .btn-success {
+      margin-right: 60px;
+    
+    }
+      .form-group,.row{
+        padding-top: 30px; ;
+      }
+      .col-sm-4{
+        margin-left: 120px;
+      }
+      .arrow-up, .arrow-down {
+        font-size: 14px;
+        margin-left: 5px;
+      }
+      .pagination-container {
+        display: flex;
+        justify-content: center; /* Centre horizontalement */
+        align-items: center;     /* Centre verticalement */
+        height: 130vh;           /* Utilise la hauteur de la fenêtre pour centrer verticalement */
+      }
+      
+      .pagination {
+        position: absolute;
+        top: 680px;
+        right: 650px;
+        display: flex;
+        gap: 10px;               /* Espace entre les boutons */
+        align-items: center;     /* Aligne le texte du span avec les boutons */
+      }
+      
+    
+      
+        

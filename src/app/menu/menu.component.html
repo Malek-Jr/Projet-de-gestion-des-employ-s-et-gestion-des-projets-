@@ -1,0 +1,27 @@
+<nav  class="navbar navbar-expand-sm navbar-dark no-print" style="background: radial-gradient(ellipse at bottom, #0d1d31 0%, #0c0d13 100%);">
+
+    <div class="container-fluid">
+    <a *ngIf="et=='false'" class="navbar-brand" ><label style="color: rgb(13, 13, 37);">a</label></a>
+    
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNavAltMarkup" aria-controls="navbarNavAltMarkup" aria-expanded="false" aria-label="Toggle navigation">
+    
+    <span class="navbar-toggler-icon"></span>
+    </button>
+    <div *ngIf="et=='true'" class="collapse navbar-collapse" id="navbarNavAltMarkup">
+    <div class="navbar-nav" style="display: flex; justify-content: space-evenly; width: 100%;">
+        
+        <a *ngIf="et=='true'"  class="nav-link" >[{{us}} : {{r| uppercase}}]</a>
+        <a  class="nav-link" routerLink="/dashboardadmin"  routerLinkActive="active-link">Accueil</a>
+        <a  class="nav-link" routerLink="/historic" *ngIf="authServ.testerAdmin()"  routerLinkActive="active-link">Historique</a>
+    <a  class="nav-link" routerLink="/employe" *ngIf="authServ.testerAdmin()"  routerLinkActive="active-link">Employés</a>
+    <a  class="nav-link" routerLink="/project"  routerLinkActive="active-link">Projets</a>
+
+    
+    <a *ngIf="et=='true'"  class="nav-link" (click)="authServ.disconnect()">Déconnexion</a>
+     
+    
+    </div>
+    </div>
+    </div>
+    </nav>
+    

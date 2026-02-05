@@ -1,0 +1,141 @@
+<body>
+   
+
+<div class="container">
+    <div>
+    <h2 style="text-align:center; padding-top: 30px;padding-bottom: 30px;color: beige;">Modifier un projet</h2>
+    </div>
+    <form #form="ngForm" (ngSubmit)="modifpro()" novalidate>
+        
+           
+            <div class="col-sm-4 col-md-4 col-lg-4" >
+            <label style="color: beige;"><b>Nom du projet * :</b></label>
+            <input type="text" required   [(ngModel)]="procourant.nomp" name="nom" class="form-control" #nomp="ngModel">
+            <div *ngIf="nomp.invalid && nomp.touched" class="text-danger">Nom requis !</div>
+            </div>
+            <div class="col-sm-4 col-md-4 col-lg-4">
+                <label style="color: beige;"><b>Description :</b></label>
+                <input type="text"   [(ngModel)]="procourant.descr" name="descr" class="form-control"  #descr="ngModel">
+                
+               </div> 
+            <div class="col-sm-4 col-md-4 col-lg-4">
+            <label style="color: beige;"><b>Date début * :</b></label>
+            <input type="date"  required   [(ngModel)]="procourant.dated" (ngModelChange)="validateDates()" name="dated" class="form-control" #dated="ngModel">
+            <div *ngIf="dated.invalid && dated.touched" class="text-danger">Date nécessaire !</div>
+            </div>
+            <div class="col-sm-4 col-md-4 col-lg-4">
+            <label style="color: beige;"><b>Date fin * :</b></label>
+            <input    type="date"  required  [(ngModel)]="procourant.datef" (ngModelChange)="validateDates()"  name="datef" class="form-control" #datef="ngModel">
+            
+            <div *ngIf="datef.invalid && datef.touched" class="text-danger">Date nécessaire !</div><div *ngIf="!isDateValid" class="text-danger">
+              La date de fin doit être supérieure ou égale à la date de début.
+          </div>
+            </div><div class="mmm">
+                <div class="col-sm-2 col-md-2 col-lg-2">
+                    <label style="color: beige;"><b>Etat :</b></label>
+                    <div class="mmz">
+                        <div class="radio-item" style="color: beige;">
+                            <input type="radio"  [(ngModel)]="procourant.etat" value="En cours" name="etat" #etat="ngModel"> En cours
+                        </div>
+                        <div class="radio-item" style="color: beige;">
+                            <input type="radio"  [(ngModel)]="procourant.etat" value="Réalisé" name="etat" #etat="ngModel"> Réalisé
+                        </div>
+                        <div class="radio-item" style="color: beige;">
+                            <input type="radio"  [(ngModel)]="procourant.etat" value="Annulé" name="etat" #etat="ngModel"> Annulé
+                        </div>
+                </div>
+            </div></div>
+            <div class="mm">
+            <div class="col-sm-2 col-md-2 col-lg-2">
+            <label style="color: beige;"><b>Membres :</b></label>
+            <input 
+                  type="text" 
+                  class="mme"
+                  placeholder="Rechercher un membre ..."
+                  [(ngModel)]="searchTerm" name="searchTerm" 
+                  (input)="filterMembers()" 
+                />
+              
+                <!-- Liste des membres filtrés -->
+                <div *ngIf="searchTerm!=''"><div *ngFor="let m of filteredMembers">
+                  <input 
+                    type="checkbox" 
+                    [value]="m.nom+' '+m.prenom" 
+                    (change)="onCheckboxChange($event, m.nom+' '+m.prenom)" 
+                    [checked]="selectedMembres.includes(m.nom+' '+m.prenom)"
+                  />
+                  <label style="color: beige;">{{ m.nom }} {{ m.prenom }}</label>
+                </div></div>
+              
+                <!-- Liste des membres sélectionnés -->
+                <div  class="selected-members">
+                  <span 
+                    *ngFor="let member of selectedMembres" 
+                    class="badge badge-primary m-1" ><div *ngIf="member!=''" >
+                    {{ member }} 
+                    <button style="color:brown;opacity: 3;size: 35px;" *ngIf="member!=procourant.auteurp" type="button" class="btn-close" aria-label="Close" (click)="removeMember(member)"><b>X</b></button></div>
+                  </span>
+                </div>
+              </div>
+            </div>
+            <div class="mt-2">
+            <button type="submit"  [disabled]="form.invalid || !isDateValid" class="btn btn-success">Modifer</button>
+                <button type="submit"  routerLink="/project" style="align-content: center;background-color: beige;color: black;border: black;"  class="btn btn-success">Retourner
+                
+            </button>
+            </div>
+            </form>
+           </div> 
+           <div class="stars">
+            <div class="star"></div>
+            <div class="star"></div>
+            <div class="star"></div>
+            <div class="star"></div>
+            <div class="star"></div>
+            <div class="star"></div>
+            <div class="star"></div>
+            <div class="star"></div>
+            <div class="star"></div>
+            <div class="star"></div>
+            <div class="star"></div>
+            <div class="star"></div>
+            <div class="star"></div>
+            <div class="star"></div>
+            <div class="star"></div>
+            <div class="star"></div>
+            <div class="star"></div>
+            <div class="star"></div>
+            <div class="star"></div>
+            <div class="star"></div>
+            <div class="star"></div>
+            <div class="star"></div>
+            <div class="star"></div>
+            <div class="star"></div>
+            <div class="star"></div>
+            <div class="star"></div>
+            <div class="star"></div>
+            <div class="star"></div>
+            <div class="star"></div>
+            <div class="star"></div>
+            <div class="star"></div>
+            <div class="star"></div>
+            <div class="star"></div>
+            <div class="star"></div>
+            <div class="star"></div>
+            <div class="star"></div>
+            <div class="star"></div>
+            <div class="star"></div>
+            <div class="star"></div>
+            <div class="star"></div>
+            <div class="star"></div>
+            <div class="star"></div>
+            <div class="star"></div>
+            <div class="star"></div>
+            <div class="star"></div>
+            <div class="star"></div>
+            <div class="star"></div>
+            <div class="star"></div>
+            <div class="star"></div>
+            <div class="star"></div>
+          </div>
+</body>

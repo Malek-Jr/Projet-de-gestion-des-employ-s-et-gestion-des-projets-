@@ -1,0 +1,38 @@
+label {
+    white-space: nowrap; /* Empêche le retour à la ligne */
+    padding: 10px;
+    word-spacing: 20%;
+  }
+  .mt-2 {
+    position: absolute; 
+    top: 650px;  
+    right: 580px; 
+    justify-items: center;        /* Utilise Flexbox pour la mise en page */
+    justify-content: center;  /* Centre le bouton horizontalement */
+    align-items: center;      /* Centre le bouton verticalement */
+                /* Prend toute la hauteur de l'écran */
+  }
+  .mt-2  button {
+  margin-right: 60px;}
+  body {
+    background-image: url('/img/back.jpg');
+    background-size: cover; /* L'image couvre toute la surface disponible */
+    background-position: center center; /* Centrer l'image dans la page */
+    background-attachment: fixed; /* L'image reste fixe lors du défilement */
+    height: 100vh; /* Assurer que la hauteur couvre toute la fenêtre */
+    margin: 0; /* Supprimer les marges par défaut du body */
+    
+  }
+  .eye-icon {
+    position: absolute;
+    top: 100px;
+    left: 100px;
+    transform: translateY(-50%);
+    cursor: pointer;
+    color: #f71515;
+  }
+  
+
+  .eye-icon:hover {
+    color: #d70b0b;
+  }

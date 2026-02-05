@@ -1,0 +1,551 @@
+@mixin sp-layout {
+    @media screen and (max-width: 750px) {
+      @content;
+    }
+  }
+  
+  body {
+    background: radial-gradient(ellipse at bottom, #0d1d31 0%, #0c0d13 100%);
+    background-size: cover; /* L'image couvre toute la surface disponible */
+    background-position: center center; /* Centrer l'image dans la page */
+    background-attachment: fixed; /* L'image reste fixe lors du défilement */
+    height: auto; /* Assurer que la hauteur couvre toute la fenêtre */
+    margin: 0; /* Supprimer les marges par défaut du body */
+    
+  }
+  
+  @function random_range($min, $max) {
+    $rand: random();
+    $random_range: $min + floor($rand * (($max - $min) + 1));
+    @return $random_range;
+  }
+  
+  .stars {
+    position: fixed;
+    top: 0;
+    left: 0;
+    color: #ffffff;
+    width: 100%;
+    height: 120%;
+    transform: rotate(-45deg);
+    pointer-events: none;
+  }
+  
+  .star {
+    $star-count: 50;
+    --star-color: var(--primary-color);
+    --star-tail-length: 6em;
+    --star-tail-height: 2px;
+    --star-width: calc(var(--star-tail-length) / 6);
+    --fall-duration: 9s;
+    --tail-fade-duration: var(--fall-duration);
+  
+    position: absolute;
+    top: var(--top-offset);
+    left: 0;
+    width: var(--star-tail-length);
+    height: var(--star-tail-height);
+    color: var(--star-color);
+    background: linear-gradient(45deg, currentColor, transparent);
+    border-radius: 50%;
+    filter: drop-shadow(0 0 6px currentColor);
+    transform: translate3d(104em, 0, 0);
+    animation: fall var(--fall-duration) var(--fall-delay) linear infinite, tail-fade var(--tail-fade-duration) var(--fall-delay) ease-out infinite;
+    
+    @include sp-layout {
+      // For mobile performance, tail-fade animation will be removed QAQ
+      animation: fall var(--fall-duration) var(--fall-delay) linear infinite;
+    }
+  
+    @for $i from 1 through $star-count {
+      &:nth-child(#{$i}) {
+        --star-tail-length: calc(#{random_range(500em, 750em)} / 100);
+        --top-offset: calc(#{random_range(0vh, 10000vh)} / 100);
+        --fall-duration: calc(#{random_range(6000, 12000s)} / 1000);
+        --fall-delay: calc(#{random_range(0, 10000s)} / 1000);
+      }
+    }
+  
+    &::before, &::after {
+      position: absolute;
+      content: '';
+      top: 0;
+      left: calc(var(--star-width) / -2);
+      width: var(--star-width);
+      height: 100%;
+      background: linear-gradient(45deg, transparent, currentColor, transparent);
+      border-radius: inherit;
+      animation: blink 2s linear infinite;
+    }
+  
+    &::before {
+      transform: rotate(45deg);
+    }
+  
+    &::after {
+      transform: rotate(-45deg);
+    }
+  }
+  
+  @keyframes fall {
+    to {
+      transform: translate3d(-30em, 0, 0);
+    }
+  }
+  
+  @keyframes tail-fade {
+    0%, 50% {
+      width: var(--star-tail-length);
+      opacity: 1;
+    }
+  
+    70%, 80% {
+      width: 0;
+      opacity: 0.4;
+    }
+  
+    100% {
+      width: 0;
+      opacity: 0;
+    }
+  }
+  
+  @keyframes blink {
+    50% {
+      opacity: 0.6;
+    }
+  }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+ /* Empêche le retour à la ligne pour les labels */
+label {
+    white-space: nowrap; /* Texte sur une seule ligne */
+    padding: 25px;
+    word-spacing: 20%;
+}
+
+/* Positionner le bouton */
+.a {
+    position: absolute; 
+    top: 690px;  
+    right: 700px;
+    display: flex; /* Utiliser Flexbox */
+    justify-content: center;  /* Centre le contenu horizontalement */
+    align-items: center;      /* Centre le contenu verticalement */
+}
+
+/* Style du body */
+
+/* Style du tableau */
+table {
+    width: 100%; /* Prend toute la largeur disponible */
+    border-collapse: collapse;
+    margin-top: 30px;
+    margin-left: 30px;
+}
+
+/* Style des cellules */
+th, td {
+    padding: 33px; /* Espacement intérieur */
+    text-align: left; /* Aligner le texte à gauche */
+    vertical-align: middle; /* Centrer verticalement le contenu */
+    font-size: 16px;
+    width: 10%; /* Largeur des colonnes */
+}
+.comments-section {
+    margin-top: 30px;
+  }
+
+  .comment {
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    padding: 15px;
+    margin-bottom: 15px;
+    background-color: #f9f9f9;
+  }
+
+  .comment-author {
+    font-weight: bold;
+    color: #333;
+  }
+  /* Conteneur des pièces jointes */
+
+  
+
+  .comment-date {
+    font-size: 0.9em;
+    color: #888;
+    margin-top: 5px;
+  }
+
+  .comment-content {
+    
+    margin-bottom: 10px;
+    font-size: 1em;
+  }
+
+  .add-comment {
+    display: flex; /* Utilise Flexbox pour aligner les éléments horizontalement */
+    gap: 15px; /* Ajoute un écart de 15px entre les éléments */
+    align-items: center; /* Centre verticalement les éléments si nécessaire */
+    
+  }
+  
+  cc{
+    width: 90%; /* Définir la largeur du textarea si nécessaire */
+    padding: 10px;
+  }
+  textarea {
+    width: 100%;
+    
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    min-height: 100px;
+    resize: vertical;
+  }
+  
+  
+  
+
+  .btn {
+    display: flex;
+    margin-top: 10px;
+    padding: 10px 20px;
+    background-color: #4CAF50;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+   
+    
+  }
+
+  .btn:hover {
+    background-color: #45a049;
+  }
+  .delete-btn {
+    background-color: #ff4d4d; /* Rouge doux pour indiquer la suppression */
+    color: white; /* Texte blanc */
+    border: none; /* Pas de bordure */
+    border-radius: 5px; /* Coins arrondis */
+    padding: 10px 12px; /* Espacement interne */
+    font-size: 14px; /* Taille du texte */
+    margin-top:10px ;
+    cursor: pointer; /* Curseur pointeur pour indiquer un bouton cliquable */
+    transition: background-color 0.3s ease, transform 0.2s ease; /* Animation au survol */
+  }
+  
+  .delete-btn:hover {
+    background-color: #e60000; /* Rouge plus foncé au survol */
+    transform: scale(1.05); /* Agrandissement léger */
+  }
+  
+  .delete-btn:active {
+    background-color: #cc0000; /* Couleur encore plus sombre lorsqu'il est cliqué */
+    transform: scale(0.95); /* Effet de pression */
+  }
+  @media print {
+    .no-print {
+      display: none; /* Masque l'élément lors de l'impression */
+    }
+  }
+  /* Conteneur principal */
+.add-comment {
+  display: flex;
+  /* Organise les éléments verticalement */
+  gap: 15px; /* Espacement entre chaque section */
+  
+}
+
+/* Conteneur pour le textarea et les boutons */
+.form-area {
+  display: flex;
+  
+  width: 110%;
+  justify-content: space-between; /* Place le textarea à gauche et les boutons à droite */
+  align-items: flex-start; /* Aligne les éléments en haut */
+  gap: 20px; /* Espace horizontal entre textarea et boutons */
+}
+
+/* Textarea */
+
+
+/* Conteneur des boutons */
+.actions {
+  display: flex;
+   /* Dispose les boutons et fichiers verticalement */
+  gap: 30px; /* Espacement entre les éléments */
+  align-items: flex-start; /* Aligne les éléments au début (gauche) */
+}
+
+/* Section Ajouter une pièce avec les pièces jointes */
+.add-file-section {
+  display: flex;
+  flex-direction: column; /* Organise les fichiers verticalement */
+  gap: 10px; /* Espacement entre le bouton et les fichiers */
+}
+.kk{
+  flex-direction: column;
+}
+/* Conteneur des pièces jointes */
+.attached-files {
+  display: flex;
+  flex-wrap: wrap; /* Retourne à la ligne si nécessaire */
+  gap: 10px; /* Espacement entre les fichiers */
+  
+}
+
+/* Conteneur individuel pour chaque fichier */
+.file-preview {
+  display: flex;
+/* Images et noms affichés verticalement */
+  align-items: center;
+  text-align: center;
+  width: 60px; /* Limite la largeur */
+}
+
+/* Image ou icône des pièces jointes */
+.preview-image,
+.preview-icon {
+  width: 10px;
+  height: 10px;
+  object-fit: contain; /* Garde les proportions des images */
+}
+
+/* Nom du fichier */
+.file-name {
+  font-size: 12px;
+  word-wrap: break-word; /* Permet de gérer les noms longs */
+  margin-top: 5px;
+  text-align: center;
+}
+------------------
+/* Conteneur principal pour les actions */
+.action-section {
+  display: flex;
+  flex-direction: column; /* Les fichiers sont sous les boutons */
+  gap: 15px; /* Espace entre les boutons et les fichiers */
+}
+
+/* Conteneur pour les boutons Ajouter et Publier */
+.button-container {
+  display: flex;
+  gap: 30px; /* Espace entre les boutons */
+  align-items: center; /* Aligne les boutons verticalement */
+
+}
+
+/* Conteneur des fichiers sélectionnés */
+.attached-files {
+  margin-top: 20px;
+  margin-left: 100px;
+  display: flex;
+  
+  flex-wrap: wrap; /* Permet le retour à la ligne si nécessaire */
+  gap: 10px; /* Espacement entre les fichiers */
+  
+}
+
+/* Fichiers individuels */
+.file-preview {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.delete-icon {
+  position: absolute;
+  top: -14px;
+  right: -3px;
+  
+  color: white;
+  border: none;
+  border-radius: 50%;
+  width: 20px;
+  height: 20px;
+  font-size: 15px;
+  line-height: 30px;
+  text-align: center;
+  cursor: pointer;
+  display: none; /* Cachée par défaut */
+  z-index: 2;
+}
+
+/* Afficher la croix au survol de l'image */
+.file-preview:hover .delete-icon {
+  display: block;
+}
+  
+
+  
+/* Style de l'image */
+.image-container {
+  position: relative;
+  display: inline-block;
+  cursor: pointer;
+  text-align: center;
+}
+
+.image-container img {
+  pointer-events: auto;
+  position: relative;
+  width: 100px;
+  height: 100px;
+  size: 50px;
+  margin-right: 500px;
+  border-radius: 10px;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  cursor: pointer;
+}
+.ao {
+  position: relative;
+  display: inline-block;
+}
+
+.ao img {
+  width: 100px;
+  height: 100px;
+  size: 50px;
+  margin-right: 500px;
+  border-radius: 10px;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* Effet de hover sur l'image */
+.image-container:hover img {
+  pointer-events: none;
+  transform: scale(1.1); /* Agrandir l'image au survol */
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3); /* Ajouter une ombre */
+}
+
+/* Style du texte 'taper pour voir' */
+.image-container:hover::after {
+  content: 'Tapper ici pour voir';
+  position: absolute;
+  top: 50%;
+  left: 1%;
+  transform: translate(-50%, -50%);
+  background-color: rgba(0, 0, 0, 0.6);
+  color: white;
+  padding: 5px 10px;
+  border-radius: 5px;
+  font-size: 14px;
+  font-weight: bold;
+}
+
+
+
+/* Lien de téléchargement */
+.download-link {
+  display: inline-block;
+  background-color: #4CAF50; /* Couleur verte */
+  color: white;
+  padding: 10px 20px;
+  font-size: 16px;
+  font-weight: bold;
+  text-decoration: none;
+  border-radius: 5px;
+  transition: background-color 0.3s, transform 0.3s;
+  cursor: pointer;
+}
+
+.download-link:hover {
+  background-color: #45a049; /* Couleur plus foncée au survol */
+  transform: scale(1.05); /* Agrandir légèrement le lien */
+}
+
+/* Ajouter une petite icône à côté du lien */
+.download-link::after {
+  content: ' 📥';
+  margin-left: 8px;
+}
+ 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+@keyframes border-color-animation {
+  0% {
+    border-color: rgb(224, 24, 207);
+  }
+  25% {
+    border-color: rgb(208, 138, 8);
+  }
+  50% {
+    border-color: rgb(192, 192, 18);
+  }
+  75% {
+    border-color: rgb(9, 189, 9);
+  }
+  100% {
+    border-color: rgb(20, 177, 221);
+  }
+}
+
+input[type="text"], 
+input[type="password"], 
+textarea,.comment {
+  background: radial-gradient(ellipse at bottom, #0d1d31 100%, #0c0d13 100%);
+  width: 100%;
+  padding: 10px;
+  border: 2px solid;
+  border-radius: 5px;
+   color: azure;
+  outline: none;
+  font-size: 16px;
+  animation: border-color-animation 10s linear infinite;
+  
+  &:focus {
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
+  }
+}

@@ -1,0 +1,135 @@
+<body>
+    
+
+<div class="text-center" style="padding-top:40px ;">
+    <button type="button"  routerLink="/project/detailsproject/kan/addtask/{{id}}" class="btn btn-success">Ajouter une tache</button></div>
+    <h5 *ngIf="taskserv.message != ''" style="text-align:center; size: 7px; color: green">
+        {{taskserv.message}}
+      </h5>
+<div cdkDropListGroup class="kanban-container">
+    <!-- To Do Column -->
+    <div class="column" cdkDropList id="todoList" [cdkDropListData]="todo" (cdkDropListDropped)="drop($event, 'To Do')">
+        <h3 style="text-align: center; color: beige;">A faire</h3>
+        <div *ngFor="let task of todo" 
+     class="task-item"
+     cdkDrag 
+     [cdkDragData]="task"
+     >
+
+    <!-- Titre de la tâche -->
+    <span class="task-title" style="color: beige;">{{ task.title }}</span>
+
+    <!-- Actions (Boutons) -->
+    <span class="task-actions">
+        <a class="btn btn-danger" style="background-color:aqua;padding: 1px; margin-left: 30px;"  (click)="goToTaskDetail(task.id, task.idp)"> <img  src="img/detail.png" height="20" width="20"></a>
+        <a class="btn btn-warning" style="padding: 1px; margin-left: 30px;" [routerLink]="['/project/detailsproject/kan/updatetask',task.id]"
+          >
+            <img src="img/edit.png" height="20" width="20">
+        </a> 
+        <a class="btn btn-danger" style="padding: 1px; margin-left: 30px;" (click)="supptask(task)"> 
+            <img src="img/delete.png" height="20" width="20">
+        </a>
+    </span>
+
+</div>
+
+    </div>
+
+    <!-- Doing Column -->
+    <div class="column" cdkDropList id="doingList" [cdkDropListData]="doing" (cdkDropListDropped)="drop($event, 'Doing')">
+        <h3 style="text-align: center;color: beige;">En cours</h3>
+        <div  *ngFor="let task of doing" style="color: beige;"   class="task-item"
+             cdkDrag 
+             [cdkDragData]="task"
+             >
+             <span class="task-title" style="color: beige;">{{ task.title }}</span>
+
+             <!-- Actions (Boutons) -->
+             <span class="task-actions">
+                <a class="btn btn-danger" style="background-color: aqua;padding: 1px; margin-left: 30px;"  (click)="goToTaskDetail(task.id, task.idp)"> <img  src="img/detail.png" height="20" width="20"></a>
+                 <a class="btn btn-warning" style="padding: 1px; margin-left: 30px;" 
+                    [routerLink]="['/project/detailsproject/kan/updatetask',task.id]">
+                     <img src="img/edit.png" height="20" width="20">
+                 </a> 
+                 <a class="btn btn-danger" style="padding: 1px; margin-left: 30px;"(click)="supptask(task)"> 
+                     <img src="img/delete.png" height="20" width="20">
+                 </a>
+             </span>
+        </div>
+    </div>
+
+    <!-- Done Column -->
+    <div class="column" cdkDropList id="doneList" [cdkDropListData]="done" (cdkDropListDropped)="drop($event, 'Done')">
+        <h3 style="text-align: center;color: beige;">Terminé</h3>
+        <div *ngFor="let task of done" style="color: beige;"   class="task-item"
+             cdkDrag 
+             [cdkDragData]="task"
+            >
+             <span class="task-title" style="color: beige;">{{ task.title }}</span>
+
+             <!-- Actions (Boutons) -->
+             <span class="task-actions">
+                <a class="btn btn-danger" style="background-color: aqua;padding: 1px; margin-left: 30px;"  (click)="goToTaskDetail(task.id, task.idp)"> <img  src="img/detail.png" height="20" width="20"></a>
+                 <a class="btn btn-warning" style="padding: 1px; margin-left: 30px;" 
+                    [routerLink]="['/project/detailsproject/kan/updatetask',task.id]">
+                     <img src="img/edit.png" height="20" width="20">
+                 </a> 
+                 <a class="btn btn-danger" style="padding: 1px; margin-left: 30px;" (click)="supptask(task)"> 
+                     <img src="img/delete.png"  height="20" width="20">
+                 </a>
+             </span>
+        </div>
+    </div>
+</div><div class="stars">
+    <div class="star"></div>
+    <div class="star"></div>
+    <div class="star"></div>
+    <div class="star"></div>
+    <div class="star"></div>
+    <div class="star"></div>
+    <div class="star"></div>
+    <div class="star"></div>
+    <div class="star"></div>
+    <div class="star"></div>
+    <div class="star"></div>
+    <div class="star"></div>
+    <div class="star"></div>
+    <div class="star"></div>
+    <div class="star"></div>
+    <div class="star"></div>
+    <div class="star"></div>
+    <div class="star"></div>
+    <div class="star"></div>
+    <div class="star"></div>
+    <div class="star"></div>
+    <div class="star"></div>
+    <div class="star"></div>
+    <div class="star"></div>
+    <div class="star"></div>
+    <div class="star"></div>
+    <div class="star"></div>
+    <div class="star"></div>
+    <div class="star"></div>
+    <div class="star"></div>
+    <div class="star"></div>
+    <div class="star"></div>
+    <div class="star"></div>
+    <div class="star"></div>
+    <div class="star"></div>
+    <div class="star"></div>
+    <div class="star"></div>
+    <div class="star"></div>
+    <div class="star"></div>
+    <div class="star"></div>
+    <div class="star"></div>
+    <div class="star"></div>
+    <div class="star"></div>
+    <div class="star"></div>
+    <div class="star"></div>
+    <div class="star"></div>
+    <div class="star"></div>
+    <div class="star"></div>
+    <div class="star"></div>
+    <div class="star"></div>
+  </div>
+</body>

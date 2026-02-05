@@ -1,0 +1,42 @@
+.kanban-container {
+    display: flex;
+    gap: 50px; /* Espace suffisant pour bien différencier les colonnes */
+    padding: 20px;
+    margin-top: 80px;
+}
+
+.column {
+    width: 350px;
+    min-height: 400px;
+    background-color: #f0f2f5;
+    border: 2px solid #ccc;
+    border-radius: 8px;
+    padding: 10px;
+}
+
+  .kanban-container .column {
+    margin-right: 20px; /* Espacement entre les colonnes */
+    margin-left: 40px;
+  }
+  
+  
+  
+  [cdkDropList]:hover {
+    border: 3px dashed #4CAF50; /* Bordure verte pour indiquer la colonne cible */
+    background-color: #e8f5e9;  /* Fond légèrement vert pour améliorer la visibilité */
+  }
+  
+  
+  [cdkDrag] {
+    background-color: #fff;
+    border: 1px solid #ccc;
+    padding: 8px;
+    margin-bottom: 8px;
+    border-radius: 4px;
+    cursor: grab;
+  }
+  
+  [cdkDropList] {
+    min-height: 200px; /* Évite que les colonnes soient trop petites */
+  }
+  

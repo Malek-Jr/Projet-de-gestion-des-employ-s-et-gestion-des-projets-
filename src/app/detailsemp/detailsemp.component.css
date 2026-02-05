@@ -1,0 +1,55 @@
+/* Appliquer un comportement "nowrap" pour empêcher le texte de se mettre à la ligne */
+label {
+    white-space: nowrap; /* Empêche le retour à la ligne */
+    padding: 25px;
+    word-spacing: 20%;
+  }
+  .mt-2 {
+    position: absolute; 
+    top: 590px;  
+    right: 650px;         /* Utilise Flexbox pour la mise en page */
+    justify-content: center;  /* Centre le bouton horizontalement */
+    align-items: center;
+          /* Centre le bouton verticalement */
+                /* Prend toute la hauteur de l'écran */
+  }
+  body {
+    background-image: url('/img/back.jpg');
+    background-size: cover; /* L'image couvre toute la surface disponible */
+    background-position: center center; /* Centrer l'image dans la page */
+    background-attachment: fixed; /* L'image reste fixe lors du défilement */
+    height: 100vh; /* Assurer que la hauteur couvre toute la fenêtre */
+    margin: 0; /* Supprimer les marges par défaut du body */
+    
+  }
+  table {
+    width: 100%;
+   
+    border-collapse: collapse;
+    margin-top: 30px;
+    margin-left: 30px
+    ;
+    
+    
+}
+
+th, td {
+    padding: 33px;
+    text-align: center;
+    text-align: left; /* Aligner le texte à gauche */
+    vertical-align: middle;
+    font-size: 16px;
+    width: 10%;
+}
+@media print {
+  .no-print {
+    display: none; /* Masque l'élément lors de l'impression */
+  }
+}
+
+
+
+  
+  
+  
+  
